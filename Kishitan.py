@@ -17,6 +17,13 @@ class Player():
     def built_kaitakuci(self):
         self.kaitakuchi += 1
         self.calc_point()
+
+
+    def lost_kaitakuci(self):
+        self.kaitakuchi-=1
+        if self.kaitakuchi<=0:
+            self.kaitakuchi=0
+        self.calc_point()
         
     def built_toshi(self):
         self.toshi+=1
@@ -51,6 +58,12 @@ class Player():
         self.eiyu+=1
         self.calc_point()
 
+    def lost_eiyu(self):
+        self.eiyu-=1
+        if self.eiyu<=0:
+            self.eiyu=0
+        self.calc_point()
+
 pnumber=0
 
 def change_p1(event):
@@ -75,6 +88,9 @@ def var_reload():
 def add_K(event):
     players[pnumber].built_kaitakuci()
     var_reload()
+def lost_K(event):
+    players[pnumber].lost_kaitakuci()
+    var_reload()
 def add_T(event):
     players[pnumber].built_toshi()
     var_reload()
@@ -89,6 +105,9 @@ def lost_M(event):
     var_reload()
 def get_E(event):
     players[pnumber].get_eiyu()
+    var_reload()
+def lost_E(event):
+    players[pnumber].lost_eiyu()
     var_reload()
 def get_S(event):
     players[pnumber].get_syonin()
@@ -130,46 +149,56 @@ Pbtn4.place(x=125,y=5)
 
 
 #アクションボタン
-bbk = tk.Button(text=u'開拓地+')
+bbk = tk.Button(text=u'開拓地+',width=6)
 bbk.bind("<Button-1>",add_K)
 bbk.pack()
 bbk.place(x=5,y=50)
 
-bbt = tk.Button(text=u'都市+')
+bbk = tk.Button(text=u'開拓地-',width=6)
+bbk.bind("<Button-1>",lost_K)
+bbk.pack()
+bbk.place(x=5,y=75)
+
+bbt = tk.Button(text=u'都市+',width=6)
 bbt.bind("<Button-1>",add_T)
 bbt.pack()
-bbt.place(x=75,y=50)
+bbt.place(x=105,y=50)
 
-blt = tk.Button(text=u'都市-')
+blt = tk.Button(text=u'都市-',width=6)
 blt.bind("<Button-1>",lost_T)
 blt.pack()
-blt.place(x=125,y=50)
+blt.place(x=105,y=75)
 
-bbm = tk.Button(text=u'メガロ+')
+bbm = tk.Button(text=u'メガロ+',width=6)
 bbm.bind("<Button-1>",add_M)
 bbm.pack()
-bbm.place(x=195,y=50)
+bbm.place(x=205,y=50)
 
 
-blm = tk.Button(text=u'メガロ-')
+blm = tk.Button(text=u'メガロ-',width=6)
 blm.bind("<Button-1>",lost_M)
 blm.pack()
-blm.place(x=245,y=50)
+blm.place(x=205,y=75)
 
-bge = tk.Button(text=u'英雄+')
+bge = tk.Button(text=u'英雄+',width=6)
 bge.bind("<Button-1>",get_E)
 bge.pack()
 bge.place(x=305,y=50)
 
-bgs = tk.Button(text=u'商人+')
+bge = tk.Button(text=u'英雄-',width=6)
+bge.bind("<Button-1>",lost_E)
+bge.pack()
+bge.place(x=305,y=75)
+
+bgs = tk.Button(text=u'商人+',width=6)
 bgs.bind("<Button-1>",get_S)
 bgs.pack()
-bgs.place(x=375,y=50)
+bgs.place(x=405,y=50)
 
-bls = tk.Button(text=u'商人-')
+bls = tk.Button(text=u'商人-',width=6)
 bls.bind("<Button-1>",lost_S)
 bls.pack()
-bls.place(x=425,y=50)
+bls.place(x=405,y=75)
 
 #socre表示
 var1 = tk.StringVar()
@@ -183,25 +212,25 @@ pnumber=0
 var_reload()
 score1 = tk.Label(root,textvariable=var1)
 score1.pack()
-score1.place(x=50,y=100)
+score1.place(x=50,y=110)
 
 pnumber=1
 var_reload()
 score2 = tk.Label(root,textvariable=var2)
 score2.pack()
-score2.place(x=50,y=130)
+score2.place(x=50,y=140)
 
 pnumber=2
 var_reload()
 score3 = tk.Label(root,textvariable=var3)
 score3.pack()
-score3.place(x=50,y=160)
+score3.place(x=50,y=170)
 
 pnumber=3
 var_reload()
 score4 = tk.Label(root,textvariable=var4)
 score4.pack()
-score4.place(x=50,y=190)
+score4.place(x=50,y=200)
 
 
 root.mainloop() 
