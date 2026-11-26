@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>騎士タン Game Master — カタン 都市と騎士版 総合コンパニオン</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Victory Confetti Layer -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Command Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">⚔️</div>
+        <div class="brand-text">
+          <h1>KISHITAN</h1>
+          <span class="brand-sub">CITIES &amp; KNIGHTS GAME MASTER</span>
+        </div>
+      </div>
+
+      <div class="turn-cluster" id="turn-cluster">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-undo" title="元に戻す (Ctrl+Z)" aria-label="元に戻す">
+          <span>↩</span><small class="btn-label">戻す</small>
+        </button>
+        <button type="button" class="icon-btn" id="btn-redo" title="やり直す (Ctrl+Y)" aria-label="やり直す">
+          <span>↪</span><small class="btn-label">進む</small>
+        </button>
+        <button type="button" class="icon-btn" id="btn-sound" title="効果音 ON/OFF" aria-label="効果音切替">
+          <span id="sound-icon">🔊</span><small class="btn-label">効果音</small>
+        </button>
+        <button type="button" class="icon-btn gold-outline" id="btn-open-settings" title="ゲーム設定・新規ゲーム" aria-label="設定">
+          <span>⚙️</span><small class="btn-label">設定</small>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- Command Deck: Barbarian Track + Defense Gauge + Dice Roller -->
+    <section class="command-deck" aria-label="蛮族・防衛・ダイス盤面">
+      <!-- Barbarian & Defense Panel -->
+      <div class="deck-card barbarian-panel" id="barbarian-panel">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Dice Roller Panel -->
+      <div class="deck-card dice-panel" id="dice-panel">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Primary View Tabs -->
+    <nav class="view-tabs" role="tablist" aria-label="表示切替">
+      <button type="button" class="tab-btn active" data-tab="board" role="tab" aria-selected="true">
+        <span>🏰</span> プレイヤー盤面
+      </button>
+      <button type="button" class="tab-btn" data-tab="stats" role="tab" aria-selected="false">
+        <span>📊</span> 推移＆統計
+      </button>
+      <button type="button" class="tab-btn" data-tab="log" role="tab" aria-selected="false">
+        <span>📜</span> 行動ログ
+      </button>
+      <button type="button" class="tab-btn" data-tab="reference" role="tab" aria-selected="false">
+        <span>📖</span> 騎士タン早見表
+      </button>
+    </nav>
+
+    <!-- Tab 1: Player Board -->
+    <section class="tab-view active" id="view-board" role="tabpanel">
+      <div class="awards-banner" id="awards-banner">
+        <!-- Exclusive awards overview (Merchant, Longest Road, 3 Metropolises) -->
+      </div>
+      <div class="players-grid" id="players-grid">
+        <!-- Player cards rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Tab 2: Charts & Statistics -->
+    <section class="tab-view" id="view-stats" role="tabpanel">
+      <div class="stats-grid" id="stats-content">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Tab 3: Timeline Log -->
+    <section class="tab-view" id="view-log" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2>📜 カタン年代記（行動ログ）</h2>
+          <span class="muted" id="log-count"></span>
+        </div>
+        <div class="log-list" id="log-list">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Reference Cheat Sheet -->
+    <section class="tab-view" id="view-reference" role="tabpanel">
+      <div class="reference-grid" id="reference-content">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      <strong>KISHITAN Game Master</strong> — カタン「都市と騎士版」公式ルール完全対応コンパニオン
+      <span class="sep">|</span>
+      <span class="muted">Reborn from original <code>Kishitan.py</code> (2020–2021)</span>
+    </p>
+    <p class="shortcuts-hint muted">
+      ショートカット: <kbd>R</kbd> ダイスを振る / <kbd>N</kbd> 次のターン / <kbd>Ctrl+Z</kbd> 元に戻す / <kbd>Ctrl+Y</kbd> やり直す
+    </p>
+  </footer>
+
+  <!-- Modal: Barbarian Raid Resolution -->
+  <div class="modal-backdrop" id="modal-raid" aria-hidden="true">
+    <div class="modal-dialog modal-raid-dialog" role="dialog" aria-modal="true" aria-labelledby="raid-modal-title">
+      <div class="modal-header raid-header">
+        <h2 id="raid-modal-title">⛵🔥 蛮族襲撃発生！</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-raid" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="raid-modal-body"></div>
+      <div class="modal-footer" id="raid-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Victory Result & Awards -->
+  <div class="modal-backdrop" id="modal-victory" aria-hidden="true">
+    <div class="modal-dialog modal-victory-dialog" role="dialog" aria-modal="true" aria-labelledby="victory-modal-title">
+      <div class="modal-header victory-header">
+        <h2 id="victory-modal-title">👑 カタンの覇者誕生！</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-victory" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="victory-modal-body"></div>
+      <div class="modal-footer" id="victory-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Settings & New Game -->
+  <div class="modal-backdrop" id="modal-settings" aria-hidden="true">
+    <div class="modal-dialog modal-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">⚙️ ゲーム設定・新規ゲーム作成</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-settings" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="settings-modal-body"></div>
+      <div class="modal-footer" id="settings-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Single Player -->
+  <div class="modal-backdrop" id="modal-player" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
+      <div class="modal-header">
+        <h2 id="player-modal-title">プレイヤー編集</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-player" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="player-modal-body"></div>
+      <div class="modal-footer" id="player-modal-footer"></div>
+    </div>
+  </div>
+
+  <script defer src="js/constants.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
